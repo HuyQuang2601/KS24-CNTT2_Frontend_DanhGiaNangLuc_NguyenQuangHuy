@@ -1,6 +1,7 @@
 import { categoryNames } from '../data/sample';
+import { Link } from 'react-router-dom';
 
-export default function ProductRow({ product }) {
+export default function ProductRow({ product, onDelete }) {
   const formattedPrice = `${new Intl.NumberFormat('vi-VN').format(product.price)} ₫`;
   const isOutOfStock = Number(product.stock) === 0;
   const isActive = product.status === 'active';
@@ -23,12 +24,8 @@ export default function ProductRow({ product }) {
         </span>
       </td>
       <td data-label="Thao tác">
-        <button type="button" data-testid="edit-button" className="btn-edit">
-          Sửa
-        </button>
-        <button type="button" data-testid="delete-button" className="btn-delete">
-          Xoá
-        </button>
+        <Link to={`/products/${product.id}/edit`} data-testid="edit-button" className="btn-edit">Sửa</Link>
+        <button type="button" data-testid="delete-button" className="btn-delete" onClick={() => onDelete?.(product)}>Xoá</button>
       </td>
     </tr>
   );
